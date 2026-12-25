@@ -1,0 +1,521 @@
+% Independent vertices of small degree in chordless graphs. Dylan Ireland, December 2026.
+% One file, the references are at the end. Compile with pdflatex, two runs.
+\documentclass[11pt,reqno]{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{tikz}
+\usepackage{url}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Independent vertices of small degree in chordless graphs}, pdfauthor={Dylan Ireland}}
+
+\setlength{\textwidth}{6.5in}
+\setlength{\textheight}{9.3in}
+\calclayout
+\raggedbottom
+\emergencystretch=1em
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{conjecture}[theorem]{Conjecture}
+
+\newcommand{\file}[1]{\texttt{#1}}
+
+\title[Vertices of small degree in chordless graphs]{Independent vertices of small degree in chordless graphs}
+\author{Dylan Ireland}
+\date{December 2026}
+\subjclass[2020]{05C35, 05C38, 05C69, 05C07}
+\keywords{chordless graph, chorded cycle, independent set, minimally 2-connected graph, degree sum}
+
+\begin{document}
+
+\begin{abstract}
+A graph is chordless if no cycle in it has a chord. Elliott, Gould and Hirohata conjectured in 2020 that every
+connected chordless graph with $n$ vertices contains at least $n/6$ independent vertices of degree at most $2$. We
+show that this is false and find the right number. Every chordless graph with $n\ge4$ vertices, connected or not,
+contains at least $(n+10)/8$ independent vertices of degree at most $2$, and for every $n\ge4$ there is a connected
+chordless graph that does not contain more than $\lceil(n+10)/8\rceil$ of them. The smallest counterexamples have
+$37$ vertices. Up to isomorphism there are nine of them, and two with $38$ vertices. They arise from trees in which
+every vertex has degree $1$ or $3$: the leaves are replaced by triangles and the other vertices by copies of
+$K_{2,3}$. The proof of the bound is a count over the blocks of the graph and uses a theorem of Plummer on minimally
+$2$-connected graphs. One consequence is that, for $t\ge3$, a graph with at least $8t-17$ vertices contains a cycle
+with a chord if any $t$ independent vertices have degree sum at least $2t+1$. The number $8t-17$ is best possible.
+For $t=3$ and $t=4$ this was proved by Gould, Hirohata and Keller Rorabaugh.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+\subsection{The conjecture}
+
+All graphs in this paper are finite and simple. A \emph{chord} of a cycle is an edge between two vertices of the cycle
+that are not neighbors on it. A graph is \emph{chordless} if no cycle in it has a chord. In \cite{EGH} such graphs are
+called non-chorded. A $2$-connected graph is chordless if and only if it is minimally $2$-connected, that is, if the
+deletion of any edge destroys the $2$-connectedness \cite{Dirac,Plummer}, see \cite[Theorem 2.3]{ARTV}.
+
+For a graph $H$ let $a(H)$ be the largest size of an independent set of vertices that have degree at most $2$ in $H$.
+Elliott, Gould and Hirohata \cite[Lemma 2]{EGH} proved that $a(H)\ge n/12$ for every chordless graph $H$ with $n$
+vertices. They used this to find vertex-disjoint cycles with chords in graphs in which any $t$ independent vertices have
+a large degree sum. For connected graphs they expected a better constant.
+
+\begin{conjecture}[Elliott, Gould and Hirohata {\cite[Conjecture 1]{EGH}}]\label{conj}
+Every connected chordless graph $H$ with $n$ vertices satisfies $a(H)\ge n/6$.
+\end{conjecture}
+
+They also described two sequences of graphs for which $a(H)/n$ tends to $1/6$, so a larger constant is not possible. The
+survey \cite{Gould} of 2022 contains their theorem on cycles \cite[Theorem 12]{Gould} but does not mention the conjecture,
+and we have not found any later work on it.
+
+\subsection{A counterexample}\label{sec:example}
+
+Figure~\ref{fig:example} shows a connected graph $H$ with $n=38$ vertices. It consists of four copies of the complete
+bipartite graph $K_{2,3}$ and of six triangles, which are joined by nine further edges, drawn thick.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=0.85,b/.style={circle,draw,fill=black,inner sep=1.5pt},w/.style={circle,draw,fill=white,inner sep=1.5pt}]
+  \node[b] (m) at (-1.2,1.2) {};
+  \node[b] (n) at (1.2,1.2) {};
+  \foreach \x in {-5.2,0,5.2} {
+    \begin{scope}[shift={(\x,0)}]
+      \node[b] (p) at (0,0) {};
+      \draw (m)--(p);
+      \draw (n)--(p);
+      \node[b] (q) at (0,-1) {};
+      \draw[ultra thick] (p)--(q);
+      \node[b] (c) at (-0.8,-1.7) {};
+      \node[b] (d) at (0.8,-1.7) {};
+      \draw (c)--(q)--(d);
+      \foreach \y in {-1.2,1.2} {
+        \begin{scope}[shift={(\y,0)}]
+          \node[b] (r) at (0,-2.8) {};
+          \draw (c)--(r)--(d);
+          \node[b] (s) at (0,-3.8) {};
+          \draw[ultra thick] (r)--(s);
+          \node[w] (y) at (-0.5,-4.6) {};
+          \node[w] (z) at (0.5,-4.6) {};
+          \draw (s)--(y)--(z)--(s);
+        \end{scope}
+      }
+    \end{scope}
+  }
+\end{tikzpicture}
+\caption{A counterexample with $38$ vertices. The white vertices have degree $2$, the black ones have degree
+$3$.}\label{fig:example}
+\end{figure}
+
+The thick edges are bridges, because they join the ten pieces in the form of a tree. So every cycle of $H$ lies in one
+of the pieces. A cycle in $K_{2,3}$ has four vertices and no chord, and a triangle has no chord. Hence $H$ is chordless.
+The $12$ white vertices have degree $2$, and the $26$ black vertices have degree $3$. The white vertices form six pairs
+of adjacent vertices, and there are no other edges between white vertices. So $a(H)=6$, which is less than $38/6$. If we
+delete one of the white vertices, then $a(H)$ remains $6$, and we get a counterexample with $37$ vertices.
+
+This graph belongs to a family. Let $T$ be a tree with $k\ge2$ leaves in which every other vertex has degree $3$. Counting
+the edges of $T$ shows that there are $k-2$ of these other vertices. Let $G_T$ be the graph that arises from $T$ if every
+leaf is replaced by a triangle and every other vertex by a copy of $K_{2,3}$. The edges of $T$ remain, and we call them the
+\emph{tree edges} of $G_T$. The tree edge at a leaf is now attached to one vertex of the triangle, and the three tree edges
+at another vertex of $T$ are attached to the three vertices of degree $2$ of the copy of $K_{2,3}$. So $G_T$ is a connected
+graph with $5(k-2)+3k=8k-10$ vertices. As in the example we see that it is chordless and that $a(G_T)=k$.
+
+Figure~\ref{fig:example} shows such a graph for $k=6$. The graph for $k=3$, with $14$ vertices, is shown in Figure 1 of a
+paper of Gould, Hirohata and Keller Rorabaugh \cite{GHK2}. The second sequence of graphs in \cite{EGH} arises from such trees
+as well, but there all vertices of the tree are replaced by triangles. This gives $6k-6$ vertices, and again $a(H)=k$. A copy
+of $K_{2,3}$ has, like a triangle, three places for the edges of the tree, but two more vertices. By the following theorem one
+cannot do better.
+
+\subsection{Results}
+
+\begin{theorem}\label{thm:main}\leavevmode
+\begin{enumerate}
+\item[(a)] Every chordless graph $H$ with $n\ge4$ vertices, connected or not, satisfies $a(H)\ge(n+10)/8$.
+\item[(b)] For every $n\ge4$ there is a connected chordless graph $H$ with $n$ vertices and $a(H)=\lceil(n+10)/8\rceil$.
+\end{enumerate}
+\end{theorem}
+
+Among the chordless graphs with fewer than four vertices only the complete graphs $K_1$, $K_2$ and $K_3$ violate the bound
+in (a). So $a(H)\ge n/8$ holds for all chordless graphs, and $1/8$ is the best possible constant, in place of $1/12$ in
+\cite[Lemma 2]{EGH}. Moreover, Conjecture~\ref{conj} is false. The number $\lceil(n+10)/8\rceil$ is smaller than $n/6$ for
+$n=37,38,43,44,45,46$ and for all $n\ge49$, and for no other $n$. So the conjecture is false for these $n$ and true for
+all others.
+
+The next result describes the graphs with equality in (a) and those that come next. To \emph{contract} an edge means to
+delete it and to identify its ends.
+
+\begin{proposition}\label{prop:extremal}
+Let $k\ge3$, and let $H$ be a chordless graph with $a(H)=k$ and with $n$ vertices. Then $n\le8k-10$. Moreover:
+\begin{enumerate}
+\item[(a)] $n=8k-10$ if and only if $H=G_T$ for a tree $T$ with $k$ leaves in which every other vertex has degree $3$.
+\item[(b)] $n=8k-11$ if and only if $H$ arises from such a graph $G_T$ by the deletion of a vertex of degree $2$ or by the
+contraction of a tree edge.
+\end{enumerate}
+\end{proposition}
+
+By Theorem~\ref{thm:main}(a), a graph with $37$ or $38$ vertices is a counterexample to Conjecture~\ref{conj} if and only if
+it is connected and chordless with $a(H)=6$. So Proposition~\ref{prop:extremal} with $k=6$ describes all these
+counterexamples. There are two with $38$ vertices and nine with $37$ vertices, see the end of Section~\ref{sec:lower}.
+
+Theorem~\ref{thm:main} has a consequence for cycles with chords. For a graph $G$ and $t\ge1$ let $\sigma_t(G)$ be the
+smallest sum of the degrees of $t$ independent vertices of $G$, and let $\sigma_t(G)=\infty$ if $G$ does not have $t$
+independent vertices.
+
+\begin{corollary}\label{cor:one}
+Let $t\ge3$. Every graph $G$ with at least $8t-17$ vertices and $\sigma_t(G)\ge2t+1$ contains a cycle with a chord. The
+number $8t-17$ cannot be replaced by $8t-18$.
+\end{corollary}
+
+For $t=3$ and $t=4$, where $8t-17$ is $7$ and $15$, this was proved by Gould, Hirohata and Keller Rorabaugh
+\cite[Theorem 1.3 and Remark 1]{GHK1}, \cite[Theorem 4 and Remark 2]{GHK2}. Elliott, Gould and Hirohata
+\cite[Theorem 5]{EGH} treated all $t$ and any number $k$ of cycles. They proved the following statement with $12t+13$ in
+place of $8t-1$.
+
+\begin{corollary}\label{cor:many}
+Let $k\ge1$ and $t\ge1$. Every graph $G$ with at least $(10t-1)(k-1)+8t-1$ vertices and $\sigma_t(G)\ge3kt-t+1$ contains
+$k$ vertex-disjoint cycles with chords.
+\end{corollary}
+
+A bound of a similar kind was found recently by Choi, Gauci, Hlin\v{e}n\'y, Masa\v{r}\'ik and Wesolek
+\cite[Lemma 11]{CGHMW} and used for crossing numbers: in a chordless graph with $n$ vertices the numbers
+$\max\{3-\deg v,0\}$ add up to at least $n/5$. For blocks there is an old bound. Oxley \cite[Corollary 2.12]{Oxley} proved in 1981
+that a minimally $2$-connected graph with $v$ vertices and $e\ge4$ edges has at least $e-v+2$ independent vertices of degree $2$.
+
+We prove Theorem~\ref{thm:main}(b) in Section~\ref{sec:examples}. The bound in (a) follows from an inequality for a single
+block in Section~\ref{sec:blocks} and from a formula for $a(H)$ in Section~\ref{sec:formula}. The formula also shows when
+equality holds, see Section~\ref{sec:lower}. Section~\ref{sec:cycles} contains the proofs of the corollaries.
+
+\section{Examples for every number of vertices}\label{sec:examples}
+
+We call a vertex of a graph \emph{low} if its degree is at most $2$. So $a(H)$ is the largest number of independent low
+vertices of $H$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}(b)]
+Let $n\ge4$ and $k=\lceil(n+10)/8\rceil$. Then $k\ge2$, and the number $r=8k-10-n$ satisfies $0\le r\le7$. Let $T$ be a tree
+with $k$ leaves in which every other vertex has degree $3$. The graph $G_T$ has $8k-10=n+r$ vertices. We make it smaller in
+two ways.
+\begin{enumerate}
+\item[(1)] We delete a vertex of degree $2$ in one of the triangles. What is left of the triangle is an edge. One of its ends
+has degree $2$ in the new graph, and the other one has degree $1$.
+\item[(2)] We replace one of the copies of $K_{2,3}$ by a single vertex, which becomes an end of all three tree edges.
+\end{enumerate}
+Step (1) removes one vertex and step (2) removes four. We write $r=4j+l$ with $0\le j\le1$ and $0\le l\le3$, apply (2) $j$
+times and apply (1) to $l$ different triangles. This is possible: if $k\ge3$, then $G_T$ has at least one copy of $K_{2,3}$ and
+at least three triangles. If $k=2$, then $n\le6$ and $r=6-n\le2$, so $j=0$ and $l\le2$, and $G_T$ has two triangles.
+
+The new graph $H$ is connected and has $n$ vertices. Every cycle still lies in a triangle or in a copy of $K_{2,3}$, so $H$ is
+chordless. The vertices in the copies of $K_{2,3}$ and the vertices that come from step (2) have degree $3$. So the low vertices
+lie in what is left of the $k$ triangles. There are two of them in each, and they are adjacent, so $a(H)\le k$. In each of the
+$k$ places at least one of the two is not the end of a tree edge. We choose one such vertex in each place. These $k$ vertices
+are independent, and $a(H)=k$.
+\end{proof}
+
+\section{Blocks}\label{sec:blocks}
+
+A \emph{block} of a graph is a maximal connected subgraph that has no cut vertex of its own. A block with at least three
+vertices is $2$-connected. The other blocks are the bridges with their ends and the vertices without neighbors. Every
+cycle lies in one block, so a graph is chordless if and only if all its blocks are. The structure of the $2$-connected
+chordless graphs was found by Dirac \cite{Dirac} and by Plummer \cite{Plummer}. We need the following part of it.
+
+\begin{theorem}[Plummer \cite{Plummer}]\label{thm:plummer}
+Let $B$ be a $2$-connected chordless graph that is not a cycle. Then the vertices of degree at least $3$ induce a forest
+with at least two components.
+\end{theorem}
+
+We quote this from \cite[Theorem 2.9]{ARTV}, where one also finds a proof. Mader \cite{Mader} proved more generally that
+in every minimally $k$-connected graph the vertices of degree greater than $k$ induce a forest.
+
+\begin{lemma}\label{lem:count}
+Let $B$ be a $2$-connected chordless graph that is not a cycle. Let $N$ be the set of its vertices of degree at least $3$
+and $D$ the set of its vertices of degree $2$. Then $|N|\ge2$, and the components of the graph $B[D]$ induced by $D$ are paths,
+where a path may consist of a single vertex. The number $c$ of these paths is at least $|N|/2+2$.
+\end{lemma}
+
+\begin{proof}
+By Theorem~\ref{thm:plummer} the graph $B[N]$ is a forest with $r\ge2$ components. So $|N|\ge2$, and $B[N]$ has $|N|-r$
+edges. A cycle in $B[D]$ would be a component of the connected graph $B$, but $B$ is not a cycle. So the components of
+$B[D]$ are paths, and their number is $c=|D|-e$, where $e$ is the number of edges of $B[D]$. We count the edges between $N$
+and $D$ in two ways. The degrees of the vertices in $N$ show that there are at least $3|N|-2(|N|-r)=|N|+2r\ge|N|+4$ of them,
+and the degrees of the vertices in $D$ show that there are $2|D|-2e=2c$.
+\end{proof}
+
+The lemma also follows from a theorem of Oxley \cite[Corollary 2.11]{Oxley} on minimally $2$-connected graphs. It gives at least
+$|E(B)|-|V(B)|+2$ vertices of degree $2$ in $B$, no two of them in the same component of $B[D]$, and $|E(B)|-|V(B)|\ge|N|/2$, because
+the vertices in $N$ have degree at least $3$.
+
+Later $B$ will be a block of a larger graph $H$, and $X$ will be the set of the cut vertices of $H$ in $B$. They are not low in
+$H$, even if they have degree $2$ in $B$.
+
+\begin{lemma}\label{lem:star}
+Let $B$ be a $2$-connected chordless graph with $m$ vertices, and let $X$ be a set of $s\ge0$ vertices of $B$. If $B$ is a
+cycle, let $s\ge1$. Let $i$ be the largest number of independent vertices that have degree $2$ in $B$ and do not lie in $X$.
+Then
+\begin{equation}\label{eq:star}\tag{$*$}
+  5s+8i\ge m+10 .
+\end{equation}
+Equality holds only if $B$ is a triangle and $s=1$, or if $B=K_{2,3}$ and $X$ is the set of its vertices of degree $2$. The case
+$5s+8i=m+11$ does not occur.
+\end{lemma}
+
+\begin{proof}
+Let $z=5s+8i-m$. If $B$ is a cycle, then the $m-s$ vertices outside $X$ induce disjoint paths, because $s\ge1$. So
+$i\ge(m-s)/2$ and $z\ge3m+s\ge10$. If $z\le11$, then $m=3$ and $s\le2$, hence $i=1$ and $z=5s+5$, which leaves $s=1$ and $z=10$.
+
+Now let $B$ be different from a cycle. We use $N$, $D$ and $c$ as in Lemma~\ref{lem:count}. Let $P_1,\dots,P_c$ be the
+components of $B[D]$, let $t_j$ be the number of vertices of $P_j$ and $s_j$ the number of those that lie in $X$, and let $i_j$
+be the largest number of independent vertices of $P_j$ outside $X$. With $s_0=|X\cap N|$ we have $m=|N|+\sum_jt_j$,
+$s=s_0+\sum_js_j$ and $i=\sum_ji_j$. Therefore
+\begin{equation}\label{eq:sum}
+  z=5s_0-|N|+\sum_jg_j\qquad\text{with}\qquad g_j=5s_j+8i_j-t_j .
+\end{equation}
+If $t_j=1$, then $g_j$ is $4$ or $7$, depending on whether the vertex of $P_j$ lies in $X$ or not. If $t_j\ge2$, then the
+$t_j-s_j$ vertices of $P_j$ outside $X$ induce disjoint paths, so $i_j\ge(t_j-s_j)/2$ and $g_j\ge3t_j+s_j\ge6$. In all cases
+$g_j\ge4$. With $c\ge|N|/2+2$ we get $\sum_jg_j\ge4c\ge2|N|+8$, and $z\ge5s_0+|N|+8\ge10$.
+
+Suppose that $z\le11$. Then $s_0=0$ and $|N|\le3$. By \eqref{eq:sum} we have $4c\le\sum_jg_j=z+|N|\le14$, so $c\le3$. Since
+$c\ge|N|/2+2$ and $|N|\ge2$, we get $|N|=2$ and $c=3$, and now $g_1+g_2+g_3\le13$. This is possible only if all three numbers
+are $4$, because every other value is at least $6$. Then $z=10$, and $D$ consists of three vertices, which all lie in $X$. No
+two of them are adjacent, and by Theorem~\ref{thm:plummer} the two vertices in $N$ are not adjacent either. So $B=K_{2,3}$ and
+$X=D$.
+\end{proof}
+
+\section{A formula for \texorpdfstring{$a(H)$}{a(H)}}\label{sec:formula}
+
+Let $H$ be a connected graph with $n\ge2$ vertices. Let $b$ be the number of its $2$-connected blocks and $q$ the number of
+its bridges. For a vertex $x$ let $b(x)$ be the number of $2$-connected blocks that contain $x$, and let $q(x)$ be the number of
+bridges that end in $x$. Let $W$ be the set of the vertices $x$ with $b(x)=0$, and let $C$ be the set of the vertices $x$ with
+$b(x)\ge1$ and $b(x)+q(x)\ge2$. So $C$ consists of the cut vertices of $H$ that lie in $2$-connected blocks. For a
+$2$-connected block $B$ let $m_B$ be the number of its vertices, let $s_B$ be the number of its vertices in $C$, and let $i_B$
+be the largest number of independent vertices that have degree $2$ in $B$ and do not lie in $C$. Let $a_W$ be the largest
+number of independent vertices $x\in W$ with $q(x)\le2$.
+
+\begin{lemma}\label{lem:formula}
+With this notation every connected graph $H$ with $n\ge2$ vertices satisfies
+\begin{equation}\label{eq:formula}
+\begin{aligned}
+  8\,a(H)=n+10&+\sum_B\bigl(5s_B+8i_B-m_B-10\bigr)+\sum_{x\in C}\bigl(6(b(x)-1)+5(q(x)-1)\bigr)\\
+  &+8a_W+\sum_{x\in W}\bigl(5q(x)-11\bigr),
+\end{aligned}
+\end{equation}
+where $B$ runs through the $2$-connected blocks of $H$.
+\end{lemma}
+
+\begin{proof}
+A vertex $x\in W$ is low if and only if $q(x)\le2$. A vertex outside $W$ is low if and only if it does not lie in $C$ and has
+degree $2$ in the only block that contains it. All its neighbors lie in this block. So no edge joins two low vertices in
+different $2$-connected blocks, or a low vertex in $W$ and a low vertex outside $W$. Hence
+\begin{equation}\label{eq:low}
+  a(H)=a_W+\sum_Bi_B .
+\end{equation}
+Next we count the vertices. We can build up $H$ from its blocks, one after the other, such that each new block has exactly one
+vertex in common with the part that is already there. So $n-1=q+\sum_B(m_B-1)$. A vertex outside $W\cup C$ lies in exactly one
+$2$-connected block and on no bridge. With $\beta=\sum_{x\in C}b(x)$ we get
+\[
+  \sum_Bs_B=\beta,\qquad\sum_Bm_B=n-|W|-|C|+\beta,\qquad\sum_{x\in W\cup C}q(x)=2q .
+\]
+The second equation and the count of the vertices give $\beta=|W|+|C|+b-q-1$. If we leave out the terms with $i_B$ and $a_W$,
+then the right side of \eqref{eq:formula} is
+\begin{multline*}
+  n+10+5\beta-(n-|W|-|C|+\beta)-10b+6\beta-11|C|+10q-11|W|\\
+  =10\bigl(1+\beta-|W|-|C|-b+q\bigr)=0 .
+\end{multline*}
+The terms with $i_B$ and $a_W$ add up to $8\,a(H)$ by \eqref{eq:low}.
+\end{proof}
+
+\section{The lower bound and the extremal graphs}\label{sec:lower}
+
+\begin{lemma}\label{lem:terms}
+Let $H$ be a connected chordless graph with $n\ge4$ vertices that is not a cycle. Then $8\,a(H)\ge n+10$. If $8\,a(H)=n+10$, then
+$H$ is one of the graphs $G_T$. If $8\,a(H)=n+11$, then $H$ arises from a graph $G_T$ by the deletion of a vertex of degree $2$ or
+by the contraction of a tree edge.
+\end{lemma}
+
+\begin{proof}
+We go through the right side of \eqref{eq:formula}.
+
+\smallskip
+\emph{The blocks.} If a block $B$ is a cycle, then it contains a vertex of $C$, because $H$ is connected and is not a cycle. So
+we can apply Lemma~\ref{lem:star} to all $2$-connected blocks, where $X$ is the set of the vertices of $B$ in $C$. By
+\eqref{eq:star} the number $5s_B+8i_B-m_B-10$ is never negative. It is never $1$, and it is $0$ only if $B$ is a triangle with
+one vertex in $C$, or if $B=K_{2,3}$ and its vertices of degree $2$ are its vertices in $C$.
+
+\smallskip
+\emph{The vertices in $C$.} If $q(x)\ge1$, then $6(b(x)-1)+5(q(x)-1)$ is $0$ for $b(x)=q(x)=1$ and at least $5$ otherwise. If
+$q(x)=0$, then $b(x)\ge2$, and the number is $1$ for $b(x)=2$ and at least $7$ otherwise.
+
+\smallskip
+\emph{The vertices in $W$.} All edges at these vertices are bridges, so $q(x)$ is the degree of $x\in W$. If $q(x)\ge3$, then
+$5q(x)-11\ge4$. The low vertices in $W$ induce a graph without cycles in which all degrees are at most $2$, that is, disjoint
+paths. Let $P$ be one of these paths and $t$ the number of its vertices. It contributes $\lceil t/2\rceil$ to $a_W$, and
+$5q(x)-11$ is $-1$ for a vertex of degree $2$ and $-6$ for a vertex of degree $1$. If $P$ does not contain a vertex of degree
+$1$, then the contribution of $P$ to the second line of \eqref{eq:formula} is $8\lceil t/2\rceil-t\ge3t\ge3$. If $P$ contains one
+such vertex, then it is $8\lceil t/2\rceil-t-5$. This is $2$ for $t=1$, it is $1$ for $t=2$, and it is at least $3t-5\ge4$ for
+$t\ge3$. If $P$ contains two such vertices, then they are its ends and no other edge of $H$ meets $P$. So $H=P$, and the
+contribution is $8\lceil n/2\rceil-n-10\ge3n-10\ge2$.
+
+\smallskip
+So all contributions are nonnegative, and $8\,a(H)\ge n+10$.
+
+Let $8\,a(H)=n+10$. Then all contributions are $0$. So $W$ is empty, every vertex in $C$ lies in exactly one $2$-connected block
+and on exactly one bridge, and the $2$-connected blocks are triangles with one vertex in $C$ and copies of $K_{2,3}$ whose
+vertices of degree $2$ are their vertices in $C$. If we contract all edges that are not bridges, we get a tree $T$. The triangles
+become its leaves and the copies of $K_{2,3}$ become vertices of degree $3$. So $H=G_T$.
+
+Let $8\,a(H)=n+11$. Then one contribution is $1$ and all others are $0$. There are two possibilities. The first one is that there
+is a vertex $x\in C$ with $b(x)=2$ and $q(x)=0$. We replace $x$ by two adjacent vertices, one for each of the two blocks that
+contain $x$. The new edge is a bridge. This gives a connected chordless graph for which all contributions are $0$, and as we have
+just seen it is a graph $G_T$. We get $H$ back by the contraction of a tree edge. The second possibility is that $W$ consists of
+two adjacent vertices, one of degree $1$ and one of degree $2$. We add a vertex that is adjacent to both. Again all contributions
+are $0$ for the new graph, so it is a graph $G_T$, and we get $H$ back by the deletion of a vertex of degree $2$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}(a)]
+If $H$ is a cycle, then $a(H)=\lfloor n/2\rfloor$. For $n=4$ we have $8\,a(H)=16>n+10$, and for $n\ge5$ we have
+$8\,a(H)\ge4(n-1)\ge n+10$. For all other connected graphs $H$ we use Lemma~\ref{lem:terms}. Now let $H$ have $r\ge2$ components.
+Every connected chordless graph $K$ with $n'$ vertices satisfies $8\,a(K)\ge n'+5$. For $n'\ge4$ we have just seen this, and for
+$n'\le3$ it is clear, since $a(K)\ge1$. We add these inequalities for the components of $H$ and get
+$8\,a(H)\ge n+5r\ge n+10$.
+\end{proof}
+
+The argument for $r\ge2$ components does not use that $n\ge4$. So the bound holds also for the graphs with fewer than four
+vertices that are not connected. The connected ones are $K_1$, $K_2$, $K_3$ and the path with three vertices, for which $a=2$.
+
+\begin{proof}[Proof of Proposition~\ref{prop:extremal}]
+By Theorem~\ref{thm:main}(a) we have $n\le8k-10$. We have seen that $a(G_T)=k$, and in Section~\ref{sec:examples} that the
+deletion of a vertex of degree $2$ does not change this. If we contract a tree edge of $G_T$, we get a vertex of degree $4$, and
+all other degrees remain the same. The low vertices and the edges between them do not change, and every cycle still lies in a
+triangle or in a copy of $K_{2,3}$. So the new graph is chordless, and its value of $a$ is again $k$.
+
+Conversely, let $H$ be a chordless graph with $a(H)=k\ge3$ and $n=8k-10$ or $n=8k-11$. This means that $8\,a(H)$ is $n+10$ or
+$n+11$, and $n\ge13$. If $H$ had $r\ge3$ components, we would get $8\,a(H)\ge n+5r\ge n+15$. If $H$ had two components, one of them
+would have at least four vertices, and we would get $8\,a(H)\ge n+10+5$. So $H$ is connected. It is not a cycle, because
+$4(n-1)>n+11$. So Lemma~\ref{lem:terms} proves the claim.
+\end{proof}
+
+Now we count the graphs for $k=6$. There are two trees $T$ with six leaves and four vertices of degree $3$, because the four
+vertices can form a path or a star. So there are two extremal graphs with $38$ vertices. The one for the star is shown in
+Figure~\ref{fig:example}. A graph in (b) has exactly one vertex of degree $1$ or $4$, and this vertex shows at which leaf or at
+which edge of $T$ the change was made. Two leaves or two edges of $T$ give isomorphic graphs if and only if an automorphism of
+$T$ maps one to the other. The first tree has two kinds of leaves and four kinds of edges in this sense, and the second one has
+one kind of leaves and two kinds of edges. So there are $2+4+1+2=9$ graphs with $37$ vertices.
+
+\section{Degree sums and cycles with chords}\label{sec:cycles}
+
+\begin{proof}[Proof of Corollary~\ref{cor:one}]
+Let $G$ be a chordless graph with $n\ge8t-17$ vertices. Then $n\ge7$, and Theorem~\ref{thm:main} gives
+$a(G)\ge(n+10)/8\ge(8t-7)/8>t-1$. So $G$ has $t$ independent vertices of degree at most $2$, and $\sigma_t(G)\le2t$. This proves
+the first statement.
+
+For the second one let $T$ be a tree with $t-1\ge2$ leaves in which every other vertex has degree $3$. The graph $G_T$ is
+chordless, it has $8(t-1)-10=8t-18$ vertices, and $a(G_T)=t-1$. All its vertices have degree $2$ or $3$. So among $t$
+independent vertices at least one has degree $3$, and the sum of their degrees is at least $2t+1$.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:many}]
+A chordless graph $H$ with at least $8t-1$ vertices satisfies $a(H)\ge(8t+9)/8>t+1$ by Theorem~\ref{thm:main}, so
+\begin{equation}\label{eq:twomore}
+  \text{$H$ contains $t+2$ independent vertices of degree at most $2$.}
+\end{equation}
+For $k=1$ this proves the claim, because then $\sigma_t(H)\le2t$. For $k\ge2$ we follow the proof of \cite[Theorem 5]{EGH}. We
+only have to check what happens if the number $12t+13$ is replaced by $8t-1$. This number is used there in the following places.
+
+For $t\le4$ the statement is reduced to earlier theorems \cite[Theorems 1 to 4]{EGH}, which need $4k$, $4k$, $8k+5$ and $11k+7$
+vertices for $t=1,2,3,4$. The number $(10t-1)(k-1)+8t-1$ is larger than this in each case.
+
+For $t\ge5$ the authors consider a counterexample $G$. They choose $k-1$ vertex-disjoint cycles with chords in $G$ that have
+as few vertices as possible and satisfy two further conditions. The graph $H$ induced by the remaining vertices is chordless.
+They show in Claim 1 that $H$ has at least $12t+13$ vertices. For this they assume that $H$ has at most $12t+12$ vertices and
+conclude that each of the $k-1$ cycles has at most $10t-1$ vertices. The conclusion remains true if we assume that $H$ has at
+most $8t-2$ vertices, because $8t-2\le12t+12$. So all $k-1$ cycles together have at most $(10t-1)(k-1)$ vertices, and at least
+$8t-1$ vertices are left for $H$, a contradiction. Hence $H$ has at least $8t-1$ vertices.
+
+After that the number is used only once more, in order to find $t+2$ independent vertices of degree at most $2$ in $H$ with
+\cite[Lemma 2]{EGH}. Now \eqref{eq:twomore} gives these vertices. The rest of the proof remains as it is.
+\end{proof}
+
+\section{Programs}\label{sec:programs}
+
+Two programs accompany this paper as ancillary files. They are written in Python, need no other packages, share no code, and
+run for less than a minute each. No computation is used in the proofs.
+
+The program \file{verify.py} works with the definitions: it lists all cycles and looks for chords, and it finds $a(H)$ by
+trying all possibilities. In this way it checks the eleven counterexamples with $37$ and $38$ vertices, which are listed in the
+file \file{examples.json}, the graphs of Section~\ref{sec:examples} for $n\le60$, and Theorem~\ref{thm:main}(a) for all chordless
+graphs with at most $9$ vertices and all connected ones with $10$ vertices. For the connected ones it also checks the formula of
+Lemma~\ref{lem:formula}.
+
+The program \file{second\_check.py} puts graphs together from their blocks. Up to isomorphism there are $121$ chordless graphs
+with at most $10$ vertices that are $2$-connected. For all of them it checks Theorem~\ref{thm:plummer}, Lemma~\ref{lem:count},
+and Lemma~\ref{lem:star} with all sets $X$. For $4\le n\le60$ it confirms that $\lceil(n+10)/8\rceil$ is the smallest value of $a(H)$
+among the connected chordless graphs with $n$ vertices whose blocks have at most $10$ vertices. It also makes a complete list of
+the connected chordless graphs with $a(H)=3$. For $n=7,\dots,14$ there are $25$, $25$, $22$, $17$, $11$, $6$, $2$ and $1$ of them,
+and there are none with more vertices. With the argument $4$ it does the same for $a(H)=4$ and finds three graphs with $21$
+vertices, one with $22$ and none with more. For $k=6$ it builds the graphs of Proposition~\ref{prop:extremal} and finds two and
+nine of them, the same numbers as our count by hand.
+
+\section{Open questions}\label{sec:open}
+
+For $k\ge2$ we do not know how many vertices are needed in Corollary~\ref{cor:many}. Let $t\ge2$. The disjoint union of a
+complete graph with $4k-1$ vertices and $t-2$ triangles has $4k+3t-7$ vertices. It does not contain $k$ vertex-disjoint cycles
+with chords, and it does not have $t$ independent vertices, so $\sigma_t=\infty$. Hence at least $4k+3t-6$ vertices are needed. For
+$t=2$ this is the right number, by a theorem of Chiba, Fujita, Gao and Li \cite{CFGL}. For $k=1$ and $t\ge4$ it is not, by
+Corollary~\ref{cor:one}.
+
+One can ask the question of this paper also for the graphs in which no cycle has more than one chord. They, too, contain
+vertices of degree at most $2$, because every graph with minimum degree at least $3$ contains a cycle with at least two chords,
+see \cite[Theorem 15]{Gould}. How many independent vertices of degree at most $2$ does such a graph with $n$ vertices contain at
+least?
+
+\subsection*{Acknowledgments}
+The proofs, the programs and the text were made with generative AI tools under the author's direction. The author takes
+full responsibility for the contents.
+
+\begin{thebibliography}{99}
+\raggedright
+
+\bibitem{ARTV}
+P. Aboulker, M. Radovanovi\'c, N. Trotignon, and K. Vu\v{s}kovi\'c, Graphs that do not contain a cycle with a node that has at
+least two neighbors on it, \emph{SIAM J. Discrete Math.} \textbf{26} (2012), 1510-1531.
+\href{https://arxiv.org/abs/1309.1841}{arXiv:1309.1841}. The numbers of the theorems are those of the arXiv version.
+
+\bibitem{CFGL}
+S. Chiba, S. Fujita, Y. Gao, and G. Li, On a sharp degree sum condition for disjoint chorded cycles in graphs, \emph{Graphs
+Combin.} \textbf{26} (2010), 173-186. \href{https://doi.org/10.1007/s00373-010-0901-5}{doi:10.1007/s00373-010-0901-5}.
+
+\bibitem{CGHMW}
+I. Choi, J. B. Gauci, P. Hlin\v{e}n\'y, T. Masa\v{r}\'ik, and A. Wesolek, The crossing number of crossing-critical graphs
+revisited, preprint, 30 November 2026. \href{https://arxiv.org/abs/2611.40340}{arXiv:2611.40340}.
+
+\bibitem{Dirac}
+G. A. Dirac, Minimally 2-connected graphs, \emph{J. Reine Angew. Math.} \textbf{228} (1967), 204-216.
+\href{https://doi.org/10.1515/crll.1967.228.204}{doi:10.1515/crll.1967.228.204}.
+
+\bibitem{EGH}
+B. Elliott, R. J. Gould, and K. Hirohata, On degree sum conditions and vertex-disjoint chorded cycles, \emph{Graphs Combin.}
+\textbf{36} (2020), 1927-1945. \href{https://arxiv.org/abs/1911.08686}{arXiv:1911.08686}.
+
+\bibitem{Gould}
+R. J. Gould, Results and problems on chorded cycles: a survey, \emph{Graphs Combin.} \textbf{38} (2022), 189.
+\href{https://doi.org/10.1007/s00373-022-02586-9}{doi:10.1007/s00373-022-02586-9}.
+
+\bibitem{GHK1}
+R. J. Gould, K. Hirohata, and A. Keller Rorabaugh, On independent triples and vertex-disjoint chorded cycles in graphs,
+\emph{Australas. J. Combin.} \textbf{77} (2020), 355-372. \url{https://ajc.maths.uq.edu.au/pdf/77/ajc_v77_p355.pdf}.
+
+\bibitem{GHK2}
+R. J. Gould, K. Hirohata, and A. Keller Rorabaugh, On vertex-disjoint chorded cycles and degree sum conditions, \emph{J.
+Combin. Math. Combin. Comput.} \textbf{120} (2024), 75-90. \href{https://doi.org/10.61091/jcmcc120-07}{doi:10.61091/jcmcc120-07}.
+
+\bibitem{Mader}
+W. Mader, Ecken vom Grad $n$ in minimalen $n$-fach zusammenh\"angenden Graphen, \emph{Arch. Math. (Basel)} \textbf{23}
+(1972), 219-224. \href{https://doi.org/10.1007/BF01304873}{doi:10.1007/BF01304873}.
+
+\bibitem{Oxley}
+J. G. Oxley, On connectivity in matroids and graphs, \emph{Trans. Amer. Math. Soc.} \textbf{265} (1981), 47-58.
+\href{https://doi.org/10.1090/S0002-9947-1981-0607106-5}{doi:10.1090/S0002-9947-1981-0607106-5}.
+
+\bibitem{Plummer}
+M. D. Plummer, On minimal blocks, \emph{Trans. Amer. Math. Soc.} \textbf{134} (1968), 85-94.
+\href{https://doi.org/10.1090/S0002-9947-1968-0228369-8}{doi:10.1090/S0002-9947-1968-0228369-8}.
+
+\end{thebibliography}
+
+\end{document}

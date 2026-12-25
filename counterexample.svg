@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 740 340">
+  <title>A connected graph with 38 vertices in which no cycle has a chord</title>
+  <rect width="740" height="340" fill="#ffffff"/>
+  <defs>
+    <g id="arm" stroke="#222222">
+      <g stroke-width="2" fill="none">
+        <path d="M110 130L70 165L50 220L150 165Z"/>
+        <path d="M70 165L170 220L150 165"/>
+        <path d="M50 270L25 310L75 310Z"/>
+        <path d="M170 270L145 310L195 310Z"/>
+      </g>
+      <path stroke-width="6" d="M110 80V130M50 220V270M170 220V270"/>
+      <g stroke-width="2" fill="#222222">
+        <circle cx="110" cy="80" r="6"/><circle cx="110" cy="130" r="6"/>
+        <circle cx="70" cy="165" r="6"/><circle cx="150" cy="165" r="6"/>
+        <circle cx="50" cy="220" r="6"/><circle cx="170" cy="220" r="6"/>
+        <circle cx="50" cy="270" r="6"/><circle cx="170" cy="270" r="6"/>
+      </g>
+      <g stroke-width="2" fill="#ffffff">
+        <circle cx="25" cy="310" r="6"/><circle cx="75" cy="310" r="6"/>
+        <circle cx="145" cy="310" r="6"/><circle cx="195" cy="310" r="6"/>
+      </g>
+    </g>
+  </defs>
+  <g stroke="#222222" stroke-width="2">
+    <path fill="none" d="M110 80L310 20L370 80L430 20L630 80L310 20M430 20L110 80"/>
+    <circle cx="310" cy="20" r="6" fill="#222222"/><circle cx="430" cy="20" r="6" fill="#222222"/>
+  </g>
+  <use href="#arm"/>
+  <use href="#arm" x="260"/>
+  <use href="#arm" x="520"/>
+</svg>

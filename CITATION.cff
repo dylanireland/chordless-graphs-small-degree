@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+title: "Independent vertices of small degree in chordless graphs"
+type: software
+authors:
+  - family-names: Ireland
+    given-names: Dylan
+version: 1.0.0
+date-released: 2026-12-24
+license: MIT
+abstract: >-
+  A graph is chordless if no cycle in it has a chord. Elliott, Gould and Hirohata conjectured in 2020 that every
+  connected chordless graph with n vertices contains at least n/6 independent vertices of degree at most 2. This
+  repository has a paper that shows that the smallest counterexamples have 37 vertices and that the right number
+  is (n+10)/8, rounded up, for every n >= 4, and two programs that check this on small graphs. Not peer reviewed.
+  The programs are under the MIT License. The paper and the text are under the Creative Commons Attribution 4.0
+  International License (CC BY 4.0).
+keywords:
+  - chordless graph
+  - chorded cycle
+  - independent set
+  - minimally 2-connected graph
+  - counterexample
