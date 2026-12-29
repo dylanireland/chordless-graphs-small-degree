@@ -74,8 +74,8 @@ with 10 vertices, and tests the bound and the counting formula of the paper for 
 
 This takes a few seconds, shares no code with the first program and puts graphs together from their blocks. With
 `python3 second_check.py 4` it takes about a minute and also lists all connected chordless graphs in which one can
-choose at most 4 vertices. The largest one has 22 vertices, as the paper says. Both programs run on GitHub after
-every change. That the statements hold for every n rests on the proof, which does not use them.
+choose at most 4 vertices. The largest one has 22 vertices, as the paper says.
+That the statements hold for every n rests on the proof, which does not use them.
 
 ## Earlier work
 
