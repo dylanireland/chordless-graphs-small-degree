@@ -2,7 +2,7 @@
 
 By Dylan Ireland, December 2026. Not peer reviewed. Corrections are welcome: please open an issue.
 
-<!-- paper: add the Hexagon link here -->
+The paper is on Hexagon: [hexagon:2612.10742](https://hexagonmath.org/2612.10742).
 
 In 2020 B. Elliott, R. J. Gould and K. Hirohata conjectured that a connected graph with n vertices in which no
 cycle has a chord always contains n/6 independent vertices of degree at most 2 [1]. The paper in this
